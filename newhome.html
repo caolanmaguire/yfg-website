@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Young Fine Gael - Header & Footer Replica</title>
+
+    <!-- Bootstrap CSS - ESSENTIAL -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+
+    <!-- Fontawesome CSS - ESSENTIAL -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css"
+        integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+
+    <style>
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #212529;
+            background-color: #fff;
+        }
+
+        /* Navbar Base Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(128deg, rgb(0, 42, 85) 0%, rgb(18, 86, 159) 51%, rgb(0, 42, 85) 100%) !important;
+            box-shadow: 0 5px 5px 0 rgba(0, 0, 0, .25), 0 0 0 0 rgba(0, 0, 0, .25);
+        }
+
+        .navbar .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand {
+            display: inline-block;
+            padding-top: 0.3125rem;
+            padding-bottom: 0.3125rem;
+            margin-right: 1rem;
+            font-size: 1.25rem;
+            line-height: inherit;
+            white-space: nowrap;
+        }
+
+        .navbar-brand img {
+            width: 148px !important;
+            height: auto;
+            display: block;
+        }
+
+        .navbar-toggler {
+            border: none;
+            background: transparent;
+            padding: 0.5rem;
+            cursor: pointer;
+            position: relative;
+            margin-left: auto;
+            order: 3;
+        }
+
+        .navbar-toggler-right {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .navbar-toggler:focus {
+            outline: none;
+        }
+
+        .navbar-collapse {
+            flex-basis: 100%;
+            flex-grow: 1;
+            align-items: center;
+        }
+
+        .navbar-nav {
+            display: flex;
+            flex-direction: row;
+            padding-left: 0;
+            margin-bottom: 0;
+            list-style: none;
+            margin-left: auto !important;
+        }
+
+        .nav-item {
+            color: #fff !important;
+            font-size: 18px;
+            font-weight: 600 !important;
+            padding: 5px 5px;
+            list-style: none;
+            order: 1;
+        }
+
+        .nav-item.social {
+            padding: 5px 5px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: #ffffff !important;
+            text-decoration: none;
+            transition: color 0.15s ease-in-out;
+            font-weight: 800 !important;
+        }
+
+        .nav-link:hover {
+            color: rgba(255, 255, 255, 0.75) !important;
+        }
+
+        /* Special styling for Join YFG button (4th item) */
+        .navbar-nav .nav-item:nth-child(4) {
+            order: 2;
+            background: linear-gradient(134deg, #ffd340 45%, #ffc839 -23%) !important;
+            font-weight: 200 !important;
+            border-radius: 4px;
+            margin-left: 15px;
+        }
+
+        .navbar-nav .nav-item:nth-child(4) a {
+            color: black !important;
+            padding: 5px 15px !important;
+        }
+
+        /* Social Icons */
+        .fab {
+            color: #ffe600 !important;
+            font-size: 20px;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle::after {
+            display: inline-block;
+            margin-left: 0.255em;
+            vertical-align: 0.255em;
+            content: "";
+            border-top: 0.3em solid;
+            border-right: 0.3em solid transparent;
+            border-bottom: 0;
+            border-left: 0.3em solid transparent;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 1000;
+            display: none;
+            float: left;
+            min-width: 10rem;
+            padding: 0.5rem 0;
+            margin: 0.125rem 0 0;
+            font-size: 1rem;
+            color: #212529;
+            text-align: left;
+            list-style: none;
+            background-color: #fff;
+            background-clip: padding-box;
+            border: 1px solid rgba(0, 0, 0, .15);
+            border-radius: 0.25rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, .175);
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            width: 100%;
+            padding: 0.5rem 1.5rem;
+            clear: both;
+            font-weight: 400;
+            color: #212529 !important;
+            text-align: inherit;
+            white-space: nowrap;
+            background-color: transparent;
+            border: 0;
+            text-decoration: none;
+            transition: background-color 0.15s ease-in-out;
+        }
+
+        .dropdown-item:hover,
+        .dropdown-item:focus {
+            background-color: #f8f9fa;
+            text-decoration: none;
+        }
+
+        .dropdown-divider {
+            height: 0;
+            margin: 0.5rem 0;
+            overflow: hidden;
+            border-top: 1px solid #e9ecef;
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+
+        /* Footer Styles */
+        footer {
+            color: #fff;
+            border-radius: 20px !important;
+            background: linear-gradient(128deg, rgb(0, 42, 85) 0%, rgb(18, 86, 159) 51%, rgb(0, 42, 85) 100%) !important;
+            margin: 15px !important;
+            padding: 3rem 0 !important;
+        }
+
+        footer h2 {
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 2rem;
+            margin-bottom: 3rem !important;
+            display: table;
+            border-bottom: 1rem solid #ffe600 !important;
+            padding-bottom: 0.5rem;
+        }
+
+        footer h3 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        footer p {
+            color: #fff;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: white !important;
+            text-decoration: underline;
+        }
+
+        footer a:hover {
+            color: white !important;
+            opacity: 0.8;
+        }
+
+        footer .container {
+            padding: 3rem 15px;
+        }
+
+        footer .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-right: -15px;
+            margin-left: -15px;
+        }
+
+        footer .col-12 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+
+        @media (min-width: 768px) {
+            footer .col-md-4 {
+                flex: 0 0 33.333333%;
+                max-width: 33.333333%;
+            }
+        }
+
+        footer .pt-3 {
+            padding-top: 1rem !important;
+        }
+
+        footer .mb-md-5 {
+            margin-bottom: 3rem !important;
+        }
+
+        footer .pb-md-5 {
+            padding-bottom: 3rem !important;
+        }
+
+        /* Content placeholder */
+        .content-placeholder {
+            min-height: 500px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 80px;
+        }
+
+        .content-placeholder h2 {
+            color: #002A55;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        /* Hero Section */
+        .section-hero {
+            min-height: 494px;
+            padding: 50px 0 5px;
+            position: relative;
+            margin-top: 25px;
+            width: 96%;
+            border-radius: 50px;
+            margin-left: 2%;
+            box-shadow: 0 5px 5px 0 rgba(0, 0, 0, .25);
+        }
+
+        .section-hero h1 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border-bottom: 0.5rem solid white;
+            padding-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .section-hero .lead {
+            color: white;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .btn-join {
+            background: linear-gradient(90deg, rgba(39, 88, 157, 1) 0%, rgba(23, 65, 124, 1) 100%) !important;
+            color: white !important;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-join:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            color: white !important;
+            text-decoration: none;
+        }
+
+        .color-white {
+            color: white !important;
+        }
+
+        .position-relative {
+            position: relative;
+        }
+
+        .overflow-hidden {
+            overflow: hidden;
+        }
+
+        /* About Section */
+        .section-about {
+            background: white;
+            padding: 4rem 0;
+        }
+
+        .section-about h2 {
+            color: #002A55;
+            font-size: 2rem;
+            font-weight: 700;
+            border-bottom: 5px solid #ffe600;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .section-about p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .bg-img-card {
+            background-size: cover;
+            background-position: center;
+            min-height: 200px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .bg-img-card:hover {
+            transform: scale(1.05);
+        }
+
+        .h-100 {
+            height: 100%;
+        }
+
+        /* News Section */
+        .section-news {
+            background: #2c3e50;
+            padding: 4rem 0;
+        }
+
+        .section-news h2 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .section-news h3 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-news a {
+            color: white !important;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .section-news a:hover {
+            transform: translateY(-5px);
+            opacity: 0.9;
+        }
+
+        .section-news p {
+            color: white;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .section-news img {
+            transition: transform 0.3s ease;
+        }
+
+        .section-news a:hover img {
+            transform: scale(1.1);
+        }
+
+        .bg-color-dark-grey {
+            background-color: #2c3e50 !important;
+        }
+
+        /* Latest News Section */
+        .section-latest-news {
+            background: #f8f9fa;
+            padding: 4rem 0;
+        }
+
+        .latest-news-title {
+            color: #002A55;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .fg-line {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffe600 0%, #ffd700 100%);
+            margin-bottom: 3rem;
+        }
+
+        /* News Cards */
+        .news-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-card-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover .news-card-image {
+            transform: scale(1.05);
+        }
+
+        .news-card-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .news-card-title {
+            color: #002A55;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+            min-height: 60px;
+        }
+
+        .news-card-excerpt {
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .news-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .news-card-icon {
+            width: 16px;
+            height: 16px;
+            fill: #0083C7;
+        }
+
+        .news-card-time {
+            color: #888;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* View All News Button */
+        .btn-news-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 14px 35px;
+            background: linear-gradient(134deg, #ffd340 45%, #ffc839 -23%);
+            color: #002A55 !important;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-news-more:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 211, 64, 0.4);
+            color: #002A55 !important;
+            text-decoration: none;
+        }
+
+        .btn-arrow-icon {
+            width: 18px;
+            height: 18px;
+            fill: #002A55;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-news-more:hover .btn-arrow-icon {
+            transform: translateX(5px);
+        }
+
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+
+        .img-fluid {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .text-justify {
+            text-align: justify;
+        }
+
+        @media (min-width: 768px) {
+            .order-md-2 {
+                order: 2;
+            }
+
+            .text-md-right {
+                text-align: right !important;
+            }
+
+            .text-md-left {
+                text-align: left !important;
+            }
+
+            .mt-md-5 {
+                margin-top: 3rem !important;
+            }
+
+            .mb-md-5 {
+                margin-bottom: 3rem !important;
+            }
+
+            .pb-md-0 {
+                padding-bottom: 0 !important;
+            }
+
+            .pr-md-0 {
+                padding-right: 0 !important;
+            }
+
+            .pl-md-4 {
+                padding-left: 1.5rem !important;
+            }
+        }
+
+        /* Utility Classes */
+        .py-5 {
+            padding-top: 3rem !important;
+            padding-bottom: 3rem !important;
+        }
+
+        .mb-4 {
+            margin-bottom: 1.5rem !important;
+        }
+
+        .mb-5 {
+            margin-bottom: 3rem !important;
+        }
+
+        .d-table {
+            display: table !important;
+        }
+
+        .text-uppercase {
+            text-transform: uppercase !important;
+        }
+
+        .w-md-50 {
+            width: 50% !important;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(128deg, rgb(0, 42, 85) 0%, rgb(18, 86, 159) 51%, rgb(0, 42, 85) 100%);
+                padding: 1rem;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-in-out;
+            }
+
+            .navbar-collapse.show {
+                max-height: 500px;
+                overflow-y: auto;
+            }
+
+            .navbar-nav {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-item {
+                width: 100%;
+                text-align: left;
+                margin: 0.5rem 0;
+            }
+
+            .navbar-nav .nav-item:nth-child(4) {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+            .dropdown-menu {
+                position: static;
+                float: none;
+                width: 100%;
+                margin: 0.5rem 0;
+                border: none;
+                box-shadow: none;
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+
+            .dropdown-item {
+                color: #fff !important;
+                padding: 0.5rem 1rem;
+            }
+
+            .dropdown-item:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        /* Icon bars for mobile menu */
+        .icon-bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            border-radius: 2px;
+            background-color: #fff !important;
+            transition: all 0.3s ease;
+            margin: 5px 0;
+        }
+
+        .top-bar,
+        .middle-bar,
+        .bottom-bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: #fff;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .navbar-toggler.collapsed .top-bar {
+            transform: rotate(0);
+        }
+
+        .navbar-toggler.collapsed .middle-bar {
+            opacity: 1;
+        }
+
+        .navbar-toggler.collapsed .bottom-bar {
+            transform: rotate(0);
+        }
+
+        .navbar-toggler:not(.collapsed) .top-bar {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+
+        .navbar-toggler:not(.collapsed) .middle-bar {
+            opacity: 0;
+        }
+
+        .navbar-toggler:not(.collapsed) .bottom-bar {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        .bg-color-white {
+            background-color: #fff !important;
+        }
+
+        /* Overflow hidden for body when mobile menu is open */
+        body.overflow-hidden {
+            overflow: hidden;
+        }
+
+        .navbar.h-100 {
+            height: 100vh !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER - Exact replica from YFG.ie -->
+    <nav class="navbar fixed-top navbar-expand-lg static-top">
+        <div class="container container-big">
+            <a class="navbar-brand" href="/">
+                <img src="https://www.yfg.ie/app/themes/yfgtheme/resources/assets/images/yfg-logo.png" alt="YFG Logo">
+            </a>
+            <button class="navbar-toggler navbar-toggler-right collapsed p-3" type="button" data-toggle="collapse"
+                data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="icon-bar top-bar bg-color-white"></span>
+                <span class="icon-bar middle-bar bg-color-white"></span>
+                <span class="icon-bar bottom-bar bg-color-white"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item social"><a class="nav-link" aria-label="Link to our Twitter"
+                            href="https://twitter.com/yfg" target="_blank" rel="noopener"><i
+                                class="fab fa-twitter"></i></a></li>
+                    <li class="nav-item social"><a class="nav-link" aria-label="Link to our Instagram"
+                            href="https://www.instagram.com/youngfinegael/" target="_blank" rel="noopener"><i
+                                class="fab fa-instagram"></i></a></li>
+                    <li class="nav-item social"><a class="nav-link" aria-label="Link to our Facebook"
+                            href="https://www.facebook.com/youngfinegael" target="_blank" rel="noopener"><i
+                                class="fab fa-facebook"></i></a></li>
+                    <li class="nav-item ml-md-3"><a class="nav-link md-3" href="/register">Join YFG</a></li>
+                    <li class="nav-item md-3"><a class="nav-link px-md-3" href="/people">Our People</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Media
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="/events">Events</a>
+                            <a class="dropdown-item" href="/press-statements">Press Statements</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/policy-documents">Policy Documents</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Policy
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="/events">Events</a>
+                            <a class="dropdown-item" href="/press-statements">Press Statements</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/policy-documents">Policy Documents</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT - Similar to YFG.ie -->
+
+    <!-- Hero Section -->
+    <section class="section-hero section-first bg-color-black bg-img overflow-hidden"
+        style="background: linear-gradient(135deg, #01425a 85%, #02758f 15%), url('https://www.yfg.ie/app/uploads/2025/03/backgroundimage-webiste.jpg') !important; background-size: cover !important; background-position: bottom !important; background-blend-mode: multiply;">
+        <div class="container container-big position-relative d-flex flex-column justify-content-center">
+            <div class="row mt-5 pt-5 text-center text-md-left">
+                <div class="col-12 col-md-6 mb-5 pb-3 pb-md-0 mb-md-5 mt-md-5 color-white">
+                    <div class="pl-md-4">
+                        <h1 class="text-uppercase wow fadeInLeft">Developing policies for a brighter future</h1>
+                        <p class="lead">Young Fine Gael is the politically autonomous youth wing of the Fine Gael party,
+                            maintaining its independence to express the views of young people.</p>
+
+                        <a href="https://www.yfg.ie/register/"
+                            class="mt-3 mt-md-5 btn btn-lg btn-join px-5 bg-color-02 color-white border-radius-small"
+                            target="_blank">Join us</a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-5 wow fadeInUp">
+                    <!-- Empty space for balance -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-contentpage section-about py-5 overflow-hidden">
+        <div class="container container-big">
+            <div class="row">
+                <div class="col-12 col-md-4 text-justify order-md-2">
+                    <h2 class="text-uppercase text-center text-md-right mt-0 mt-md-5 mb-4">ABOUT US</h2>
+                    <p>Young Fine Gael (YFG) is the politically autonomous yet integral youth wing of the Fine Gael
+                        party, maintaining its independence to advance political representation and objectives of the
+                        youth of Ireland through the vehicle of Fine Gael.</p>
+                    <p>We are committed to our shared values of the Fine Gael party: equality of opportunity, enterprise
+                        and reward, safety and security in our society, while insisting that integrity and ambition are
+                        at the core of our actions.</p>
+                    <p>YFG has Local branches in every Dáil constituency and College branches in third-level
+                        institutions on the island of Ireland.</p>
+                </div>
+                <div class="col-12 col-md-8">
+                    <div class="row">
+                        <div class="col-12 col-md-4 pr-md-0 mb-3 mb-md-0">
+                            <div class="w-100 h-100 bg-img-card"
+                                style="background-image:url(https://www.yfg.ie/app/uploads/2023/08/2.jpg);"></div>
+                        </div>
+                        <div class="col-12 col-md-8">
+                            <div class="row">
+                                <div class="col-6 mb-3 pr-2">
+                                    <div class="w-100 bg-img-card"
+                                        style="background-image:url(https://www.yfg.ie/app/uploads/2023/08/3.jpg);">
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-3 pl-2">
+                                    <div class="w-100 bg-img-card"
+                                        style="background-image:url(https://www.yfg.ie/app/uploads/2023/08/4.jpg);">
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-3 pr-2 mb-md-0">
+                                    <div class="w-100 bg-img-card"
+                                        style="background-image:url(https://www.yfg.ie/app/uploads/2023/08/Untitled-design-9.png);">
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-3 pl-2 mb-md-0">
+                                    <div class="w-100 bg-img-card"
+                                        style="background-image:url(https://www.yfg.ie/app/uploads/2023/08/Untitled-design-8.png);">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="text-uppercase latest-news-title">Find your branch</h2>
+                <div class="fg-line"></div>
+            </div>
+        </div>
+
+        <!-- start of interactive map -->
+        <style>
+            /* Reset only for this component */
+            .map-container * {
+                box-sizing: border-box;
+            }
+
+            /* Main container styles */
+            .map-container {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Map container */
+            .map-section {
+                flex: 1;
+                min-width: 300px;
+                padding: 10px;
+            }
+
+            /* Contact info container */
+            .contact-section {
+                flex: 0 0 50%;
+                /*background-color: #4a90e2;*/
+                background: whitesmoke;
+                border: 1px solid black;
+                color: black;
+                padding: 20px;
+                border-radius: 8px;
+                min-height: 200px;
+            }
+
+            .contact-section h1 {
+                margin: 0 0 15px 0;
+                font-size: 1.5em;
+                font-weight: bold;
+            }
+
+            .contact-section p {
+                margin: 0 0 10px 0;
+                line-height: 1.4;
+            }
+
+            .contact-section i {
+                display: block;
+                font-style: italic;
+                margin-top: 10px;
+            }
+
+            /* SVG Map Styles */
+            .fg-svgmap {
+                max-width: 100%;
+                height: auto;
+                max-height: 500px;
+            }
+
+            .fg-svgmap path,
+            .fg-svgmap polygon,
+            .fg-svgmap polyline {
+                fill: #094877;
+                stroke: #fff;
+                stroke-width: 0.5;
+                stroke-miterlimit: 10;
+                transition: 0.3s fill;
+                cursor: pointer;
+            }
+
+            .fg-svgmap a path:hover,
+            .fg-svgmap a polygon:hover,
+            .fg-svgmap a polyline:hover {
+                fill: #ffff00 !important;
+            }
+
+            .fg-svgmap a path,
+            .fg-svgmap a polygon,
+            .fg-svgmap a polyline {
+                fill: #094877;
+            }
+
+            /* Northern Ireland styling */
+            .NI-base-color {
+                fill: #77aac2;
+            }
+
+            /* Base colors for constituencies */
+            .base-color {
+                fill: #094877;
+            }
+
+            /* Responsive design */
+            @media (max-width: 768px) {
+                .map-container {
+                    flex-direction: column;
+                }
+
+                .contact-section {
+                    flex: none;
+                    order: -1;
+                }
+
+                .fg-svgmap {
+                    max-height: 400px;
+                }
+            }
+        </style>
+        <div class="map-container">
+
+
+            <div class="contact-section" id="contact-div">
+                <h1 id="title">Select a Constituency</h1>
+                <p id="info">Click on any area of the map to see constituency information</p>
+                <i id="email"></i>
+            </div>
+
+
+            <div class="map-section">
+                <svg class="fg-svgmap" id="cllr-map-ireland" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 230.6 292"
+                    style="enable-background:new 0 0 230.6 292;" xml:space="preserve">
+
+                    <g id="Dail-Constituencies-Ireland-2023">
+                        <a onclick="constituency_dialog('kerry')" title="Kerry" class="constituencylink" tabindex="-1">
+                            <polygon id="Kerry" class="base-color"
+                                points="37.7,258.2 37.2,260.3 38.3,261.2 37.8,261.9 38.6,262.5 38.2,263.9 40,264.3 41.3,262.4 43.3,260.7 44.8,260.7 46,259.3 47.4,257.9 53.5,257.8 54.9,255.5 55.9,255.7 57.1,254.9 58.3,254.9 58.9,254.1 60.5,252.6 61.6,250.6 60.5,247.5 62.7,245.8 65.9,244.8 67.6,245.1 68.3,244.2 68.1,243.4 66.6,243.3 65.8,242.1 64.5,242.2 64.3,239.6 65.7,238.4 63.5,234.1 63.9,231.8 62,227.9 62.3,226.4 63.4,225.6 63.2,224.9 64.6,224.7 64.6,223.7 63.5,221.7 61.1,220.8 59.3,219 61.1,217.9 59.6,216.1 60.3,214.9 61.1,214.9 61.1,214.3 60.1,213.4 59.7,211.8 60.7,211.3 60.7,210.2 61.4,210.2 61.3,208.4 59.4,207 59.8,205.7 58.7,204.6 59.7,203.8 59.1,203 57.1,203.6 52.7,205.9 48.1,204.4 45.7,206.3 46.1,207.2 45.3,210.4 42.8,211.8 42.1,212.6 38.1,214.3 36.2,213.9 34.6,214.6 34.5,215.5 36.1,216.4 38.9,216.9 38.9,218.6 37.7,222.6 36.8,222.8 37.2,224.7 38.4,224.4 42.2,225.6 41.1,226.4 39.1,225.9 38,227 35.8,227.6 33.7,227 31.3,225 31.5,222.6 32.1,222.2 31.6,221.6 29.7,222 30.7,223.3 30.2,224.6 28.2,226.1 25.7,225.8 25.9,225.2 25.6,223.4 24.8,223.2 23.4,223.5 23.1,224.2 21.7,224.2 20.6,225.1 19.9,225.2 19.2,226.4 17.1,226.5 16.4,227.9 17.1,228.1 16.3,229.1 16.5,230 16,230.6 14.8,230.1 15,228.3 12.3,230.2 12.9,230.7 12.6,232.1 11.8,232.1 12.6,234.3 11.8,234.9 12.9,235.8 15.8,235.3 16.9,235.6 17.2,235.1 16.1,234.3 16.9,233.6 18.8,234.9 20.4,235.1 21,234.5 23.1,234.6 23.6,235.6 25.2,234.7 25.8,235.2 27.4,234.4 38.2,232.7 40.3,232.9 40.1,234.4 38.5,234.8 36.7,235.6 36.5,234 35.8,234.1 35.2,236.5 34.3,236.9 34.6,238.3 33.4,238.3 33.5,236.8 32.7,236.8 32.4,239.5 28.8,240.2 27.2,241.3 26,240.9 22.9,242.6 22.7,243.6 22,243 20.7,243.3 20.4,245 19.6,244.8 18,245.5 19.7,246 19.9,246.7 21,246.6 19.8,247.4 20.9,248.1 19.7,248.7 18.6,249.8 16.3,250.2 17.4,249.3 19.3,248.1 18.2,247.5 16.8,247 16.4,248 14.3,248.5 13.4,250.5 15.2,249.9 15.1,250.5 14.7,250.9 15.1,252 14.6,252.9 15.1,253.4 17.3,253.2 17.2,255.7 16.3,256.3 16.8,257.2 20.1,255.6 21.2,253.4 22.8,253.6 24,254.6 23.7,256.7 21.4,257.4 21.9,257.9 23,258.1 24.8,259.3 25.6,259.2 25,260.4 25.7,260.6 26.7,259.8 35.1,256.4 35.6,255.6 36.8,256.1 38,255.9 38.6,254.9 39.1,255.5 42.4,253.3 48.5,252.1 46.6,253.4 44.3,254.1 40.5,256.2 40,257.1 38.5,257.8 40.1,258.5 39.4,259.2 38.1,259">
+                            </polygon>
+                        </a>
+
+                        <g id="Cork-South-West-Comp">
+                            <a onclick="constituency_dialog('cork-south-west')" title="Cork South West"
+                                class="constituencylink" tabindex="-1">
+                                <polygon id="Cork-SW-Island1" class="base-color"
+                                    points="52.4,280.6 53.2,280.5 53.2,281.1 51.7,282.3 51.3,282.2 51.1,282.6 50.6,282">
+                                </polygon>
+                                <polygon id="Cork-South-West" class="base-color"
+                                    points="39.6,267.5 38.3,268.8 34.3,268.9 33.8,269.3 32.3,269.2 29.3,271 28.9,270 24.3,271.3 24.7,270 20.7,271.1 24.3,268.7 25.5,269 27.9,268.5 28.5,266.9 26.7,265.7 27.9,264.9 29,265.4 31.2,264.5 32.1,264.4 33,262.8 30.7,262.3 36.1,259.3 35.7,260.9 37.2,260.3 38.3,261.2 37.8,261.9 38.6,262.5 38.2,263.9 40,264.3 41.3,262.4 43.3,260.7 44.8,260.7 47.4,257.9 53.5,257.8 54.9,255.5 55.9,255.7 57.1,254.9 58.3,254.9 58.6,255.8 61,256.2 63.1,258.3 62.9,259.5 64.2,259.6 64,260.7 61.8,261 63.5,263.4 66.2,262.7 66,260 69,260.7 69,261.9 70.4,264.6 70.6,263.4 74.4,262.4 73.9,261.7 75.1,261.3 75.7,261.9 78.9,260.8 80.4,260.6 80.2,259.7 80.7,258.5 82.4,259.7 84.8,259 85.2,260.3 86.6,260 87,258.7 89.5,258.5 89.7,258 89,257.6 89.2,256.7 88.1,255.1 89.1,255 89.5,255.7 90.2,255.5 90.6,254.7 91.5,254.6 91.4,256 92.4,257 94.5,256.9 94.7,257.9 97.4,258.7 98.4,260.9 100.4,260.2 101.7,259.8 102.7,260 102.3,262.4 101.4,262.2 100.7,263.4 96.5,265.1 95.1,266.2 94.5,266.3 94.6,265.5 94,264.6 93.7,265.4 92.6,267.7 92.9,270.8 92.3,270.9 91.4,268.6 87.4,268.7 86.9,268 85.7,268 86.2,269 85.7,272.3 85.3,273.3 83.4,273 83.3,272 82.5,272.6 78.8,271.4 78.4,272.8 77.3,273.2 77.6,274.4 76.2,275.2 74.8,275.6 74.6,274.3 72.9,273.4 69.4,274.6 67.8,273.5 67.9,275.5 65.9,276.4 65.7,275.7 63.9,278.6 61.5,278.7 61.6,277.7 58.2,279.7 56.5,279.4 54.5,281 54,280.6 54.7,279.8 54.6,278.9 53,278.5 55.2,276.7 56.2,274.8 54.6,274.4 54.2,275.6 50.6,276.4 48.2,277.8 46.5,277.8 45.8,276.5 43.5,277.6 43.3,278.8 41.2,280.3 40.2,279.6 39.6,280.6 38.3,280.6 38.6,279 37.5,278.4 39.5,277.5 40.6,276.1 43,275.6 45.2,274.3 45.5,273.2 48.4,271.3 48.8,270.6 50.4,270.3 50,269.7 49.1,269.9 46.7,270.6 41.3,273.2 39.3,274.4 37.1,274.3 39.4,272.7 39.6,271.9 49.1,267.3 51.5,266.5 51.7,265.8 50.7,264.8 52.9,263.5 52.8,265.3 53.9,265.4 54.1,264 53.9,262.3 52.7,262.9 51.3,262.2 51.2,260.9 50.4,260.8 50.4,262.2 47.7,264.6 44.8,265.6 42.8,264.8 42.4,266.1 39.2,266.7">
+                                </polygon>
+                            </a>
+                        </g>
+
+                        <a onclick="constituency_dialog('cork-south-central')" title="Cork South Central"
+                            class="constituencylink" tabindex="-1">
+                            <polygon id="Cork-South-Central" class="base-color"
+                                points="91.5,254.6 91.3,252.5 92.7,252.2 92.3,250.9 95.2,250.8 98.6,250.8 101.4,253.2 101.3,254.5 100.9,255.4 102.5,255.7 102.7,256.9 103.7,257.3 102.9,258.6 101.7,259.8 98.4,260.9 97.4,258.7 94.7,257.9 94.5,256.9 92.4,257 91.4,256">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('cork-north-central')" title="Cork North Central"
+                            class="constituencylink" tabindex="-1">
+                            <polygon id="Cork-North-Central" class="base-color"
+                                points="86.5,233.2 88.5,231.8 89.4,232.5 89.7,232.7 89.3,234.1 89.8,234.7 92.3,234 92.9,234.8 92.4,236.9 93.3,238.2 94.2,237.9 94.5,236.9 96.2,237.3 98,237.2 99.8,236.7 101.7,239.2 101,239.7 102.5,241.7 102.3,244.1 101.5,244.2 100.8,243.3 99.8,244.6 101.4,250 102.5,250.4 101.4,251.2 101.4,253.2 98.6,250.8 95.2,250.8 92.3,250.9 92.7,252.2 91.3,252.5 91.5,254.6 90.6,254.7 90.2,255.5 89.5,255.7 89.1,255 88.1,255.1 88.2,253.5 88.8,253.4 88.7,251.3 87.6,250.6 86,250.4 86.5,248.7 87.3,248.6 86.9,247 85.9,247 86.2,245.9 86.8,245 85.2,244.5 85.8,242.2 86.8,240.6 87,239.6 86.5,238.8 86.9,238.2 87.7,238.5 88.3,237.7 86.3,235.1 85.9,233.9">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('cork-north-west')" title="Cork North West"
+                            class="constituencylink" tabindex="-1">
+                            <polygon id="Cork-North-West" class="base-color"
+                                points="67.7,220.5 72.1,222 73.5,224.1 74.7,224.1 74.2,222.6 78.2,221.6 81.2,217.8 82,217.7 82.1,218.8 82.9,217.7 84.6,218.8 87,217.9 87.4,219.8 89.6,221.3 90.3,222.8 91.5,223.1 91.5,224.6 92.2,225.6 91.9,228.2 92.3,229.1 91.6,229.7 91.9,230.9 90.2,231.1 89.4,232.5 88.5,231.8 86.5,233.2 85.9,233.9 86.3,235.1 88.3,237.7 87.7,238.5 86.9,238.2 86.5,238.8 87,239.6 86.8,240.6 85.8,242.2 85.2,244.5 86.8,245 86.2,245.9 85.9,247 86.9,247 87.3,248.6 86.5,248.7 86,250.4 87.6,250.6 88.7,251.3 88.8,253.4 88.2,253.5 88.1,255.1 89.2,256.7 89,257.6 89.7,258 89.5,258.5 87,258.7 86.6,260 85.2,260.3 84.8,259 82.4,259.7 80.7,258.5 80.2,259.7 80.4,260.6 78.9,260.8 75.7,261.9 75.1,261.3 73.9,261.7 74.4,262.4 70.6,263.4 70.4,264.6 69,261.9 69,260.7 66,260 66.2,262.7 63.5,263.4 61.8,261 64,260.7 64.2,259.6 62.9,259.5 63.1,258.3 61,256.2 58.6,255.8 58.3,254.9 58.9,254.1 60.5,252.6 61.6,250.6 60.5,247.5 62.7,245.8 65.9,244.8 67.6,245.1 68.3,244.2 68.1,243.4 66.6,243.3 65.8,242.1 64.5,242.2 64.3,239.6 65.7,238.4 63.5,234.1 63.9,231.8 62,227.9 62.3,226.4 63.4,225.6 63.2,224.9 64.6,224.7 64.6,223.7 65.3,222.8 66.4,222.6 67.1,221.3 67.7,221.3">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('cork-east')" title="Cork East" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Cork-East" class="base-color"
+                                points="101.3,254.5 105.9,253.7 107,254.4 104.2,256.7 104.7,258 107.4,258 107.8,258.6 109.9,257.1 115.4,256 114.3,254.4 117.6,252.9 120.6,252.5 120.7,251.7 119.4,250.9 120.7,248.8 121.6,248.7 121.7,247.2 121.3,245.6 118.5,245.9 117.9,243.5 116.6,242.5 116.6,241.7 115.5,241.6 114,240 113.9,237.2 113.1,236.5 112,236.4 112,235.5 112.3,234.7 110.9,234.6 108.3,234.6 108.7,233 109.6,232.9 109.9,231.6 109.9,230.2 110.7,230.2 110.9,228.3 108.3,227.9 108.3,225.3 107.5,225.3 107.4,224.6 105.2,224.1 103.3,224.8 102,222.3 100,222.6 99.1,224.3 97,224.4 93.8,225.1 92.5,224.4 91.5,223.1 91.5,224.6 92.2,225.6 91.9,228.2 92.3,229.1 91.6,229.7 91.9,230.9 90.2,231.1 89.4,232.5 89.7,232.7 89.3,234.1 89.8,234.7 92.3,234 92.9,234.8 92.4,236.9 93.3,238.2 94.2,237.9 94.5,236.9 96.2,237.3 98,237.2 99.8,236.7 101.7,239.2 101,239.7 102.5,241.7 102.3,244.1 101.5,244.2 100.8,243.3 99.8,244.6 101.4,250 102.5,250.4 101.4,251.2 101.4,253.2">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('tipp-north')" title="Tipperary North" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Tipperary-North" class="base-color"
+                                points="107.1,198.7 104.6,198.7 104.3,197.8 102.9,197 99.9,197.8 98.4,197.3 97.6,198 95.7,196.9 95.7,194.3 95.2,192.9 97.3,189.4 96.2,186.8 97.9,184.7 98.3,182.3 101.2,182.1 103.5,178.6 101.9,177.4 102.9,175.6 104,174.4 104.1,172.4 106.1,171.8 109.8,165.6 111.8,165.5 117.5,168.5 118.1,170.5 117.5,173.8 116.3,173.7 117,177 115.2,176.6 114.7,177.7 116,180 114.8,181.2 113.3,180.5 112.7,181.4 113.4,182.8 113.2,183.9 115.4,184.6 115.1,185.6 116.1,186.6 117.1,185.5 117,183.7 118.2,184.6 120.6,182.2 121.2,180.9 120.4,179.7 123.1,177.7 125.8,179.3 127.2,180.6 128.7,180.8 128.2,182.5 126.3,184.3 125.9,186.3 127.3,188.2 128.2,191.3 130.8,190.7 130.7,189.5 132.3,188.2 133.9,189.9 134.3,189 136.2,190.8 138.4,189.7 139.6,190.2 140.8,191.5 139.3,191.8 139.8,193.8 142.1,195.1 141,195.5 140.9,197.5 138.6,197.6 139.6,198.7 139.8,200.5 137,201.1 136.1,201.8 135.2,200.9 131.5,202.3 130.6,200.3 129.2,199.6 128.6,201.5 127.6,201.6 127.1,202.8 125.6,201.6 124.4,201.5 124.2,203.5 123.3,204.5 123,203 121.7,202.5 121.4,204.2 115.6,204.9 113.9,204.2 111.7,204.9 109.7,207.5 108.4,206.9 108.2,205.4 105.8,205.5 105.1,204.5 106.5,203.2 106.3,201.2 107.1,200.1">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('tipp-south')" title="Tipperary South" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Tipperary-South" class="base-color"
+                                points="107.4,224.6 108.4,223.7 107.3,221.4 108.1,220.8 108.1,219.3 106.1,219.3 105.5,216.3 103.4,216.9 101.9,214.6 98.9,214.7 98.3,212.5 100,209.6 100.9,209.5 101,211.6 102.1,210.8 101.7,209.7 103.7,208.9 104.6,209.6 105.6,209.1 105.8,205.5 108.2,205.4 108.4,206.9 109.7,207.5 111.7,204.9 113.9,204.2 115.6,204.9 121.4,204.2 121.7,202.5 123,203 123.3,204.5 124.2,203.5 124.4,201.5 125.6,201.6 127.1,202.8 127.6,201.6 128.6,201.5 129.2,199.6 130.6,200.3 131.5,202.3 135.2,200.9 136.1,201.8 136.6,202.5 136.4,203.8 137.5,204.7 137.5,209.5 138.8,209.3 138.6,210.4 136.8,212.1 137.9,212.9 140.3,215.5 139.9,219.4 141,220.8 140.8,221.5 139.3,221 138.6,221.1 138.3,220.5 133.5,219.6 131,219.5 128.7,220 127,220.8 126.5,220.5 125.1,221 123.7,220.9 123.6,223 123.7,224.6 124,225.6 125,226 125.5,227.7 125.5,229.5 123.4,229.2 122.8,229.9 122.2,229 120.2,228.7 118.4,228.7 117.4,227.5 116.1,227.7 115.4,227.8 115.2,229.2 115.5,230 114.9,230.5 114,230.1 110.7,230.2 110.9,228.3 108.3,227.9 108.3,225.3 107.5,225.3">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('limerick-county')" title="Limerick County"
+                            class="constituencylink" tabindex="-1">
+                            <polygon id="Limerick-County" class="base-color"
+                                points="61.9,204.3 64.5,202.7 67.5,202.4 70.9,199.6 72.7,200.1 75.3,198.6 81.2,198 82.6,199 83.9,198.2 85.9,198.6 85.6,200.6 85.1,201.3 86.3,202.6 86.9,202 87.4,204.1 88.9,204.6 89.2,203.9 90.4,204.3 91.6,205.8 91.2,207.3 92.8,207.6 94,207 94.4,205.5 95.9,205.2 96.5,203.9 97,205 98.5,204.3 98.7,205.5 99.9,204.6 99.3,202.3 101.9,199.1 103,198.9 104.3,197.8 104.6,198.7 107.1,198.7 107.1,200.1 106.3,201.2 106.5,203.2 105.1,204.5 105.8,205.5 105.6,209.1 104.6,209.6 103.7,208.9 101.7,209.7 102.1,210.8 101,211.6 100.9,209.5 100,209.6 98.3,212.5 98.9,214.7 101.9,214.6 103.4,216.9 105.5,216.3 106.1,219.3 108.1,219.3 108.1,220.8 107.3,221.4 108.4,223.7 107.4,224.6 105.2,224.1 103.3,224.8 102,222.3 100,222.6 99.1,224.3 97,224.4 93.8,225.1 92.5,224.4 91.5,223.1 90.3,222.8 89.6,221.3 87.4,219.8 87,217.9 84.6,218.8 82.9,217.7 82.1,218.8 82,217.7 81.2,217.8 78.2,221.6 74.2,222.6 74.7,224.1 73.5,224.1 72.1,222 67.7,220.5 67.7,221.3 67.1,221.3 66.4,222.6 65.3,222.8 64.6,223.7 63.5,221.7 61.1,220.8 59.3,219 61.1,217.9 59.6,216.1 60.3,214.9 61.1,214.9 61.1,214.3 60.1,213.4 59.7,211.8 60.7,211.3 60.7,210.2 61.4,210.2 61.3,208.4 59.4,207 59.8,205.7 58.7,204.6 59.7,203.8 60.9,204.6">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('waterford')" title="Waterford" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Waterford" class="base-color"
+                                points="114,230.1 110.7,230.2 109.9,230.2 109.9,231.6 109.6,232.9 108.7,233 108.3,234.6 110.9,234.6 112.3,234.7 112,235.5 112,236.4 113.1,236.5 113.9,237.2 114,240 115.5,241.6 116.6,241.7 116.6,242.5 117.9,243.5 118.5,245.9 121.3,245.6 121.7,247.2 122.1,248.1 123.5,248.1 124.4,247.4 125.3,248.3 127.1,248.2 126.8,247.1 127.7,245.8 132,244.9 132.6,243.7 132.4,242.5 134.4,240.5 132,240.5 130.5,238.6 132.4,237.5 133.5,238.9 134.5,237.3 135.4,237 135.9,237.2 137.6,235.9 140.3,235.4 141.3,234.7 143.9,234.9 144.5,234.4 147.5,235.2 149,234.9 149.8,234.2 150.4,233.2 151.9,233.3 152.4,233 153.1,233.5 152.1,234.8 152.5,235.3 154.4,234.6 155.3,235 157.2,234 157.7,232.4 158.7,231.9 157.3,230.9 157.6,228.9 157.8,227.6 156.8,226.7 157.4,225.7 156.5,225.2 155.4,225.7 155.1,226.7 152.7,227 152.4,225.8 150.2,225.1 149.5,225.4 147.8,227.6 146.9,227.1 146.7,226.3 145.5,226 144.7,223.8 144.1,223.6 143.8,222.6 142.9,221.6 141.7,221.4 141.7,220.9 141,220.8 140.8,221.5 139.3,221 138.6,221.1 138.3,220.5 135.1,219.9 133.5,219.6 131,219.5 128.7,220 127,220.8 126.5,220.5 125.1,221 123.7,220.9 123.6,223 123.7,224.6 124,225.6 125,226 125.5,227.7 125.5,229.5 123.4,229.2 122.8,229.9 122.2,229 120.2,228.7 118.4,228.7 117.4,227.5 116.1,227.7 115.4,227.8 115.2,229.2 115.5,230 114.9,230.5">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('carlow-kilkenny')" title="Carlow Kilkenny"
+                            class="constituencylink" tabindex="-1">
+                            <polygon id="Carlow-Kilkenny" class="base-color"
+                                points="137,201.1 139.8,200.5 139.6,198.7 138.6,197.6 140.9,197.5 141,195.5 142.1,195.1 139.8,193.8 139.3,191.8 140.8,191.5 139.6,190.2 140.1,188.6 140.5,187.9 141,188 141,189.1 141.8,189.2 141.8,187.2 143.1,185.4 145.2,186.6 145.9,185.4 145.7,184.4 147,184.5 148.1,183.4 150.1,185.1 150.1,186.7 150.9,188.1 152.1,188.2 153,188.9 153.4,190.3 154.2,190.1 154.5,189 157.2,189.3 158.6,187.8 158.4,184.1 159.1,183.9 160.6,185.7 161,184.5 162,185.5 163.2,184.7 164.6,185.1 166.7,181.7 172.6,182.9 172.7,184 174.2,184.3 174.9,183.2 176.2,184.2 175.8,185 175.2,185.1 175.3,187.5 175.7,188.1 173.8,188.5 173.6,189.3 171.8,189 171.2,188.3 171.3,188 169.8,187.1 169.3,187.5 169.5,188.2 168.2,189.3 167.7,191 168.4,191.4 169.2,190.9 170.7,192.8 170.1,193.3 171.3,194.4 171.6,195.5 170.3,197.3 169.7,197.4 169.2,198.6 170.1,198.6 170.3,199.4 169.5,200.5 167.9,200.5 166.9,200.4 165.2,201.9 165.2,203.5 165.2,205 164.8,205.7 164.1,205.6 164.1,206.8 163.1,208 163.1,208.9 161.5,212 159.7,212.6 159.3,213.9 159.9,214.8 159.3,215.4 158.3,215 157.8,215.6 158.8,216.3 157.8,219 156.7,218.9 156.7,221.4 157,222.2 155.8,223.8 156.5,225.2 155.4,225.7 155.1,226.7 152.7,227 152.4,225.8 150.2,225.1 149.5,225.4 147.8,227.6 146.9,227.1 146.7,226.3 145.5,226 144.7,223.8 144.1,223.6 143.8,222.6 142.9,221.6 141.7,221.4 141.7,220.9 141,220.8 139.9,219.4 140.3,215.5 137.9,212.9 136.8,212.1 138.6,210.4 138.8,209.3 137.5,209.5 137.5,204.7 136.4,203.8 136.6,202.5 136.1,201.8">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('wexford')" title="Wexford" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Wexford" class="base-color"
+                                points="158.8,228.2 160.6,230.6 160.2,231.1 160.8,232.7 159.3,235.3 160.2,235.6 161.9,232.7 163.7,232 164.3,229.3 165.6,229.9 168.4,229.1 171.5,230 173.4,232 178.1,230.6 183,231.7 183.7,230.7 183.6,229.6 185,227 183.9,226 182.6,226.3 181.8,224.5 181.8,222.4 180.7,223.1 179.3,222.5 179,220.2 179.5,219.5 181.9,219.4 182.4,220.3 183.3,220.2 182.7,217.7 183.6,214.8 186.7,210.3 186,209 185,209 185,209.9 183.8,210.3 181,208.6 179.2,209.7 177.8,208.3 176.7,209 173.8,204.8 172,204.8 171.3,205.4 171.8,206.2 170.5,206.5 170.7,207.4 169.8,207.7 168.8,205.6 165.2,203.5 165.2,205 164.8,205.7 164.1,205.6 164.1,206.8 163.1,208 163.1,208.9 161.5,212 159.7,212.6 159.3,213.9 159.9,214.8 159.3,215.4 158.3,215 157.8,215.6 158.8,216.3 157.8,219 156.7,218.9 156.7,221.4 157,222.2 155.8,223.8 156.5,225.2 157.4,225.7 156.8,226.7 157.8,227.6 158.7,227.6">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('wicklow-wexford')" title="Wicklow Wexford"
+                            class="constituencylink" tabindex="-1">
+                            <polygon id="Wicklow-Wexford" class="base-color"
+                                points="180.6,184.1 180.1,182.2 179.1,181.4 182,179 183.6,179.8 184.2,178.6 183.9,177.6 185,177 186.9,178.3 187.5,177.8 187.1,176.5 188.9,176.7 189.3,178.2 191.1,179.7 191.9,178.5 194.2,179.3 194.9,180.3 196,179.3 194.5,183.7 194.5,185.2 192.4,186.6 191.9,188.3 191,189.1 191.3,193.6 188,199.7 187.8,201.7 189.3,205 186.7,210.3 186,209 185,209 185,209.9 183.8,210.3 181,208.6 179.2,209.7 177.8,208.3 176.7,209 173.8,204.8 172,204.8 171.3,205.4 171.8,206.2 170.5,206.5 170.7,207.4 169.8,207.7 168.8,205.6 165.2,203.5 165.2,201.9 166.9,200.4 167.9,200.5 169.5,200.5 170.3,199.4 170.1,198.6 169.2,198.6 169.7,197.4 170.3,197.3 171.6,195.5 171.3,194.4 170.1,193.3 170.7,192.8 169.2,190.9 168.4,191.4 167.7,191 168.2,189.3 169.5,188.2 169.3,187.5 169.8,187.1 171.3,188 171.2,188.3 171.8,189 173.6,189.3 173.8,188.5 175.7,188.1 175.3,187.5 175.2,185.1 175.8,185 176.9,185.2 178.2,184.5 179.1,184.5 179.5,185.1">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('wicklow')" title="Wicklow" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Wicklow" class="base-color"
+                                points="176.8,160 177.4,160.6 179.1,160.3 179.8,161.5 181.1,161.2 181,162.7 182.6,163.7 183.5,162.5 183.5,160.7 184.3,160.6 186.2,162 188.7,160.9 190.4,161.9 191,161.4 192,161.2 192.4,162.1 193,162.7 193,164.6 194.5,167.1 195,170.7 194.4,174.4 194.7,176.2 196.7,177.8 196,179.3 194.9,180.3 194.2,179.3 191.9,178.5 191.1,179.7 189.3,178.2 188.9,176.7 187.1,176.5 187.5,177.8 186.9,178.3 185,177 183.9,177.6 184.2,178.6 183.6,179.8 182,179 179.1,181.4 180.1,182.2 180.6,184.1 179.5,185.1 179.1,184.5 178.2,184.5 176.9,185.2 175.8,185 176.2,184.2 174.9,183.2 174.2,184.3 172.7,184 172.6,182.9 166.7,181.7 166.8,180.3 164.2,176.7 165.1,175.6 164.9,174.5 166.7,173.1 166.7,171.6 170.8,169.9 171,168.8 172,168.8 173.3,167 172.7,165.9 173.8,165.3 174.3,164.6 173.4,163.8 174.4,163.1 175,163.4 175.9,162.2 175.6,161.3">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('limerick-city')" title="Limerick City" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Limerick-City" class="base-color"
+                                points="87.4,197.5 89.1,197.7 89.7,197.4 90.6,198.8 91.3,198.2 92.4,198.1 93.1,196.5 93.9,196.6 94.4,195.5 94.1,193.4 95.2,192.9 95.7,194.3 95.7,196.9 97.6,198 98.4,197.3 99.9,197.8 102.9,197 104.3,197.8 103,198.9 101.9,199.1 99.3,202.3 99.9,204.6 98.7,205.5 98.5,204.3 97,205 96.5,203.9 95.9,205.2 94.4,205.5 94,207 92.8,207.6 91.2,207.3 91.6,205.8 90.4,204.3 89.2,203.9 88.9,204.6 87.4,204.1 86.9,202 86.3,202.6 85.1,201.3 85.6,200.6 85.9,198.6 86.8,198.2">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('clare')" title="Clare" class="constituencylink" tabindex="-1">
+                            <polygon id="Clare" class="base-color"
+                                points="82.5,197.5 80,196.6 77.4,197.3 75.4,196.9 76.3,193.6 75.3,192.7 76.2,192.1 75.4,191 72.4,193.2 71.3,196.7 66.1,201.8 63.9,201.5 62.4,202.9 61,203.2 60.5,202.5 62.7,200.7 61.7,200.5 58.6,202 58.5,202.1 57.2,202.6 51.7,200.1 51.8,198.6 49.6,198.3 50.8,200.3 48.9,201.5 44.8,201.9 45,203.9 43.4,203.8 40.3,205.1 38.5,204.5 37.2,205.8 35.1,205.3 36.7,203.7 40.2,202.5 40.9,201.1 46.4,197.2 47.2,197.5 47.2,195.5 48.4,195.2 48.3,193.8 49.4,192.9 51.5,192.6 52,193.6 53.3,192.8 53.4,191.4 54.3,191 53.8,188.8 56.3,187.3 56.3,184 60,181.5 59.6,180.1 54.9,180.5 55.1,179.3 58.2,175.2 58,174.2 62.8,168.3 62.9,165.9 64.1,165.5 66.7,166.9 68.3,168 69.3,166.8 69.3,165.5 71.8,165.5 73.9,166.8 73.5,168.5 76.4,170.6 78.5,172.2 78.8,177.7 79.7,178.4 80.6,177.3 82.9,178.4 82.9,177 87.5,173.9 92.2,173.8 92.2,174.8 93.6,175.1 94.4,177.5 96,177.7 96.6,178.4 98.1,176.9 100,178.3 101.9,177.4 103.5,178.6 101.2,182.1 98.3,182.3 97.9,184.7 96.2,186.8 97.3,189.4 95.2,192.9 94.1,193.4 94.4,195.5 93.9,196.6 93.1,196.5 92.4,198.1 91.3,198.2 90.6,198.8 89.7,197.4 89.1,197.7 87.4,197.5 86.8,198.2 85.9,198.6 84.5,197.4">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('laois')" title="Laois" class="constituencylink" tabindex="-1">
+                            <polygon id="Laois" class="base-color"
+                                points="127.4,174.3 129.1,173.8 128.9,172.9 131.3,171 131.8,169.4 130.6,168.9 129.4,166.4 130.2,165 135.8,163.3 138,163.9 138.4,162.3 140.2,161.9 142.5,164.7 143.1,167.2 147.6,166 148.2,164.8 149.2,165.7 150.8,165.6 151.4,164.4 153,164.8 152.7,166.1 151.7,166.3 151.6,167.3 153.4,169.4 153.7,172.1 152.1,175.8 154.1,177.9 156.7,177.9 157.6,180.1 158.5,182.7 158.4,184.1 158.6,187.8 157.2,189.3 154.5,189 154.2,190.1 153.4,190.3 153,188.9 152.1,188.2 150.9,188.1 150.1,186.7 150.1,185.1 148.1,183.4 147,184.5 145.7,184.4 145.9,185.4 145.2,186.6 143.1,185.4 141.8,187.2 141.8,189.2 141,189.1 141,188 140.5,187.9 140.1,188.6 139.6,190.2 138.4,189.7 136.2,190.8 134.3,189 133.9,189.9 132.3,188.2 130.7,189.5 130.8,190.7 128.2,191.3 127.3,188.2 125.9,186.3 126.3,184.3 128.2,182.5 128.7,180.8 127.2,180.6 125.8,179.3 127.1,177.5 126.9,175.5">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('kildare-south')" title="Kildare South" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Kildare-South" class="base-color"
+                                points="154.1,163.2 154.1,162.1 155,161.7 152.6,160.3 154.8,159.2 154.3,157.3 155.8,156.9 155,155.8 156.3,154.9 153.6,151.9 152.3,151.8 152.1,150.3 152.6,149.3 155.4,146.5 156.3,148.5 157.5,149.1 157.7,150.3 161,151.1 160.1,153.3 163.4,154.2 164.2,157.8 163.7,159.7 165.9,161.4 166.1,164.7 167.4,165.2 168.3,163.6 169.3,163.8 169.8,165.7 172.7,165.9 173.3,167 172,168.8 171,168.8 170.8,169.9 166.7,171.6 166.7,173.1 164.9,174.5 165.1,175.6 164.2,176.7 166.8,180.3 166.8,180.5 166.7,181.7 164.6,185.1 163.2,184.7 162,185.5 161,184.5 160.6,185.7 159.1,183.9 158.4,184.1 158.5,182.7 156.7,177.9 154.1,177.9 152.1,175.8 153.7,172.1 153.4,169.4 151.6,167.3 151.7,166.3 152.7,166.1 153,164.8 151.4,164.4 148.8,163.8 150.1,163">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('kildare-north')" title="Kildare North" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Kildare-North" class="base-color"
+                                points="158.6,146 160.8,148.4 163.1,149.2 164.8,147 167.2,147.7 169.4,149.3 172.7,149.3 173.7,148.6 175.1,149.5 177.2,149.5 176.7,151.4 175.6,154.1 174.7,154.2 174.1,155.2 174.7,156.4 173.8,157.2 175.5,157.9 174.3,158.8 174.6,159.3 176.8,160 175.6,161.3 175.9,162.2 175,163.4 174.4,163.1 173.4,163.8 174.3,164.6 173.8,165.3 172.7,165.9 169.8,165.7 169.3,163.8 168.3,163.6 167.4,165.2 166.1,164.7 165.9,161.4 163.7,159.7 164.2,157.8 163.4,154.2 160.1,153.3 161,151.1 157.7,150.3 157.5,149.1 156.3,148.5 155.4,146.5 156.8,145.6 157.5,146.3">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('offaly')" title="Offaly" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Offaly" class="base-color"
+                                points="115.3,163.4 116.5,161 114.1,159.4 112.7,157.9 114.2,154.6 117.2,153.6 117.4,152.2 118.2,152.1 119.8,153 121.1,153.5 122.1,152.5 124.4,153.2 126.8,151.9 126.8,150.6 128.5,148.8 130.2,148.5 132.3,150.9 132.6,153 134,154.7 134.1,153 135.4,153.5 135.4,154.2 136.9,154.8 138.4,153.9 139.5,154.2 140.6,153.3 144.3,149.5 146.7,148.8 146.7,148 147.4,147.6 150.2,149.4 152.1,150.3 152.3,151.8 153.6,151.9 156.3,154.9 155,155.8 155.8,156.9 154.3,157.3 154.8,159.2 152.6,160.3 155,161.7 154.1,162.1 154.1,163.2 150.1,163 148.8,163.8 151.4,164.4 150.8,165.6 149.2,165.7 148.2,164.8 147.6,166 143.1,167.2 142.5,164.7 140.2,161.9 138.4,162.3 138,163.9 135.8,163.3 130.2,165 129.4,166.4 130.6,168.9 131.8,169.4 131.3,171 128.9,172.9 129.1,173.8 127.4,174.3 126.9,175.5 127.1,177.5 125.8,179.3 123.1,177.7 120.4,179.7 121.2,180.9 120.6,182.2 118.2,184.6 117,183.7 117.1,185.5 116.1,186.6 115.1,185.6 115.4,184.6 113.2,183.9 113.4,182.8 112.7,181.4 113.3,180.5 114.8,181.2 116,180 114.7,177.7 115.2,176.6 117,177 116.3,173.7 117.5,173.8 118.1,170.5 117.5,168.5 111.8,165.5 112.5,163.7 114.1,163.3">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('dublin')" title="Dublin" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Dublin" class="base-color"
+                                points="178.9,145.9 180.1,146.2 181.6,145.6 182.4,142.6 180.9,141.7 180.7,140.8 177.9,138.9 179.5,136.3 180.6,135.9 182.1,137.2 184.1,135.7 185,132.7 187.4,132.8 188.1,134 189.4,135.7 190.8,136.1 191.4,135.8 192.4,138.3 192.4,140.7 190.6,141.3 191.9,142.4 190.5,144.5 189.3,143.7 187.8,144.2 189.7,145.1 190.9,145.2 191.1,146.2 190.5,147.9 191.2,149 193,149.1 194,149.4 193.7,150.9 192.8,151.1 190.4,149.5 188.8,151.5 187.2,151.4 187.7,154.3 191.6,156 192.4,157.3 191.6,157.8 191.3,159.3 192,161.2 191,161.4 190.4,161.9 188.7,160.9 186.2,162 184.3,160.6 183.5,160.7 183.5,162.5 182.6,163.7 181,162.7 181.1,161.2 179.8,161.5 179.1,160.3 177.4,160.6 176.8,160 174.6,159.3 174.3,158.8 175.5,157.9 173.8,157.2 174.7,156.4 174.1,155.2 174.7,154.2 175.6,154.1 176.7,151.4 177.2,149.5 178.1,148.4">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('meath-east')" title="Meath East" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Meath-East" class="base-color"
+                                points="186.4,130.6 185.7,128.5 183.9,128.1 181.5,129.9 179.5,130 178.1,127.2 176.4,127.4 176.1,125.9 177.4,124.8 176.1,123.6 173.7,123.6 171.8,121.3 170.5,117 167,114.9 165.2,114.2 163.4,114.6 163.4,116.2 161,115.8 160.8,116.8 158,115.8 157.5,117.1 156,118 158.5,121.6 157.4,123.3 157.9,124.8 159,125.4 158.2,126.5 159,128.3 160.7,128.6 162,127.2 161.4,125.4 164,125.7 165,128 164.2,128.7 166,130.5 169.3,128.7 171.1,130 170.3,131.9 169.8,134.5 167.6,136.1 170,137.4 169.6,140.2 170.5,141.5 169.2,142.2 167.9,141.8 167,143.5 168.2,146 167.2,147.7 169.4,149.3 172.7,149.3 173.7,148.6 175.1,149.5 177.2,149.5 178.1,148.4 178.9,145.9 180.1,146.2 181.6,145.6 182.4,142.6 180.9,141.7 180.7,140.8 177.9,138.9 179.5,136.3 180.6,135.9 182.1,137.2 184.1,135.7 185,132.7 187.4,132.8">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('meath-west')" title="Meath West" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Meath-West" class="base-color"
+                                points="150.7,123.8 150.4,122.4 148.9,121.9 146.7,123 146.1,124.1 144.1,122.7 142.7,121.4 141,122.4 143.5,124.2 145.8,126.9 145.4,128.1 149.9,130.8 151,131 152.6,132.6 155.3,130.6 156.8,132.3 155.9,134.8 155.5,137.3 153.8,138 154.4,140.2 153.2,142.7 152.3,143.3 152.8,144.7 150.4,146.3 149.2,145.7 147.4,147.6 150.2,149.4 152.1,150.3 152.6,149.3 155.4,146.5 156.8,145.6 157.5,146.3 158.6,146 160.8,148.4 163.1,149.2 164.8,147 167.2,147.7 168.2,146 167,143.5 167.9,141.8 169.2,142.2 170.5,141.5 169.6,140.2 170,137.4 167.6,136.1 169.8,134.5 170.3,131.9 171.1,130 169.3,128.7 166,130.5 164.2,128.7 165,128 164,125.7 161.4,125.4 162,127.2 160.7,128.6 159,128.3 158.2,126.5 159,125.4 157.9,124.8 157.4,123.3 156.2,122.8 154.8,124.4">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('longford-westmeath')" title="Longford Westmeath"
+                            class="constituencylink" tabindex="-1">
+                            <polygon id="Longford-Westmeath" class="base-color"
+                                points="114,131.8 113.5,135.6 115.8,139.6 116.7,144.5 116.2,148 117.8,149.3 118.2,152.1 119.8,153 121.1,153.5 122.1,152.5 124.4,153.2 126.8,151.9 126.8,150.6 128.5,148.8 130.2,148.5 132.3,150.9 132.6,153 134,154.7 134.1,153 135.4,153.5 135.4,154.2 136.9,154.8 138.4,153.9 139.5,154.2 140.6,153.3 144.3,149.5 146.7,148.8 146.7,148 147.4,147.6 149.2,145.7 150.4,146.3 152.8,144.7 152.3,143.3 153.2,142.7 154.4,140.2 153.8,138 155.5,137.3 155.9,134.8 156.8,132.3 155.3,130.6 152.6,132.6 151,131 149.9,130.8 145.4,128.1 145.8,126.9 143.5,124.2 141,122.4 138.9,123.7 136.3,121.8 136,119.4 133.8,118.2 131.7,118.8 131.9,116.9 133,116 130.5,112.9 128.7,112.9 124.1,117.9 123.5,121 121.5,121.4 120.6,120.2 119.9,121.4 118.2,121 118.6,123.1 119.9,123.7 118.1,126.9 117,127.2 115.5,129.4 115.6,130.6">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('galway-east')" title="Galway East" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Galway-East" class="base-color"
+                                points="74.6,163 76.7,163.1 77.9,161.8 79.5,161.9 81.1,160.3 80.5,159 79.1,158.7 80.2,157.7 79.6,154.8 82.1,153.6 80.7,150.3 74.1,148.5 73.6,147.9 70.5,149 69.5,147.4 67.1,147.4 66.1,146.2 64,145.6 63.9,144.2 65.5,143.6 67.4,144.1 69.1,143.8 71,141.4 73.7,139.3 73,136.9 74.5,136.6 74.8,135.4 75.6,135.3 76,131.9 77.2,131.6 78.6,132.9 79.6,132 80.9,132.2 82,131.3 83.2,131.9 91.5,131.6 93.9,133.9 94.3,134.9 95.3,134.8 96.2,135.5 95.5,136.1 97.1,137.7 96.4,138.6 97.2,139.1 98.5,138.2 99.5,140.5 99.7,143.3 98.4,143.3 100.6,147.2 101.4,146.8 102.2,147.8 101,149.4 99.9,149.5 99.9,150.5 100.5,151 99.5,153.2 101.1,152.8 102.4,153.6 101.2,154.4 102.8,155.7 103.3,157.4 105.6,156.8 106.8,157.1 105.3,159.7 108.1,158.9 110.6,160.7 112.7,157.9 114.1,159.4 116.5,161 115.3,163.4 114.1,163.3 112.5,163.7 111.8,165.5 109.8,165.6 106.1,171.8 104.1,172.4 104,174.4 102.9,175.6 101.9,177.4 100,178.3 98.1,176.9 96.6,178.4 96,177.7 94.4,177.5 93.6,175.1 92.2,174.8 92.2,173.8 87.5,173.9 82.9,177 82.9,178.4 80.6,177.3 79.7,178.4 78.8,177.7 78.5,172.2 73.5,168.5 73.9,166.8 71.8,165.5 72.7,164.7 75.5,164.8 77.1,166.9 76.3,164">
+                            </polygon>
+                        </a>
+
+                        <g id="Galway-West-Comp">
+                            <a onclick="constituency_dialog('galway-west')" title="Galway West" class="constituencylink"
+                                tabindex="-1">
+                                <polygon id="Aran-Island-3" class="base-color"
+                                    points="52.1,171.1 51.4,172.4 52.8,172.8 53.8,171.7"></polygon>
+                                <polygon id="Aran-Island-2" class="base-color"
+                                    points="50.7,169.3 49.7,169.2 49.1,171.1 50.7,171.1 51.5,169.9"></polygon>
+                                <polygon id="Aran-Island-1" class="base-color"
+                                    points="40.4,165.7 43.6,165.4 44.6,166.6 47.9,166.8 47.6,168.4 49.1,167.9 47.6,170.1 43.3,167.3">
+                                </polygon>
+                                <polygon id="Galway-Inishshark" class="base-color"
+                                    points="26.3,132.2 25.3,132.8 24.1,132.5 24.1,133.3 22.9,133.3 22.5,134.4 23.9,134.3 24.6,133.6 26.5,134.2 27.6,133.9 27.6,132.8">
+                                </polygon>
+                                <polygon id="Galway-West" class="base-color"
+                                    points="72.6,161.3 75.2,160.5 75.3,159 76.8,159.1 76.7,157.9 72.9,157.8 68.9,159.2 53.6,161 52,159.4 51.7,157.5 50.9,157 50.5,159.8 49.3,159.9 49.1,158.3 49.9,155.4 48.8,155.9 48.2,160 46.4,160.7 45.4,159.6 44.5,160.4 43.1,159.5 44,157.4 45.8,157.7 46.7,156.2 45.8,155.4 46.7,154.7 49.3,154.2 51.1,153.5 48.5,153.1 47.2,152.7 48.9,151.3 48.5,149.6 46.2,151.8 44.6,154.6 43,155.4 41.4,156.1 41,154.6 40.4,155.9 38.3,154.8 39.4,154.3 38,153 38.4,150.4 41,150 42.3,149.5 42.7,148.1 41.5,147.3 40,148.9 38.9,147.9 38.6,149.2 37.4,149.3 35.8,150.1 35,149.6 32.9,149.2 32.4,147.4 31.3,147 29.9,147.9 28.5,147.4 28.3,146.9 25.9,147.7 29.2,144.4 31,145.5 32,144.9 32.5,144.1 30.1,143.1 30.8,142.3 32.5,142.8 32.2,142 29.3,141.3 28.8,139.6 27.1,139.6 26.3,138 28.5,136.9 30.4,137.9 29.4,136.2 33,136.6 34.4,138.3 36,137.9 35.7,136.6 33.6,135.9 32.8,133.7 35.5,134.2 37.3,135 38.7,134 40.2,133.5 43.1,135.6 46.1,135.3 48.1,134.7 49.4,135.2 51.6,135.4 52.3,134.7 52.9,136.4 55.2,137.8 60.1,137.4 60.9,138.2 60.4,139 61.2,139.4 62.4,138.3 63.3,139.1 63.4,141.2 65.2,142.3 65.5,143.6 63.9,144.2 64,145.6 66.1,146.2 67.1,147.4 69.5,147.4 70.5,149 73.6,147.9 74.1,148.5 80.7,150.3 82.1,153.6 79.6,154.8 80.2,157.7 79.1,158.7 80.5,159 81.1,160.3 79.5,161.9 77.9,161.8 75.8,162 74.2,161.5">
+                                </polygon>
+                            </a>
+                        </g>
+
+                        <g id="Mayo-Comp">
+                            <a onclick="constituency_dialog('mayo')" title="Mayo" class="constituencylink"
+                                tabindex="-1">
+                                <polygon id="Mayo-Island-2" class="base-color"
+                                    points="35.6,119.4 34.6,120.5 33,121 32.8,122 35.4,122 37.3,120.9 37.2,120.5 36.3,120.4">
+                                </polygon>
+                                <polygon id="Mayo-Island-1" class="base-color"
+                                    points="29.7,127 31.1,127.1 31.7,127.7 29.4,128.7 29.1,127.9"></polygon>
+                                <polygon id="Mayo" class="base-color"
+                                    points="37.9,130.5 37.9,127.4 39.1,125.9 40.3,125.6 38.3,124.2 39.4,123.4 41.8,123.5 43.8,122.6 44.9,123.5 49.2,122.7 51.4,123.1 52.3,121.4 49.7,120.8 49.7,118.3 51.6,117.9 51.6,115.8 47.2,115.1 44.9,115.4 43.5,114.9 41.7,116.5 39.1,117 37.3,116.6 37.1,117.6 34.4,112.9 32.8,113.4 33.2,109.7 27.7,109.5 27.3,110.3 25.5,108.8 27.8,107.9 28.4,106.5 31.3,107.4 32.9,105.9 34.1,106.7 35.7,106.8 36.3,105.8 38.2,107.8 37,109.2 37.6,110.1 41.2,110.7 40.2,109.2 40.9,107.9 39.4,107.5 38.7,105 40.4,104.9 39.8,103.4 36.7,103.6 36.3,100.5 38.3,99.9 37.3,97.5 38.7,97.2 37.8,95.6 37.9,94.3 35.7,92.7 35.1,93.8 35.7,95.1 34,95.9 34,97 32.7,97.3 32.9,99.3 31.9,99.7 33.2,101.1 32.1,102.1 30.2,100.9 30.9,97.1 32.3,95.3 31.5,93.3 33.2,93.2 33.6,92.2 31.6,90.9 33.6,88.8 35.4,88.1 36,86.8 37.3,89.3 39.9,89.9 38.8,91.7 39.7,93 40.7,92.7 41,89.3 43.4,88.6 41.3,87.2 41.4,85.7 43.7,84.8 48.7,86.6 50.4,86 54.6,87.1 55.7,86.7 59.5,87.5 60.1,88.5 61.8,86.1 65.4,87.9 65,89.6 67,89 67.7,93.5 69.7,96.1 69.9,97.6 71.2,98.4 73.1,99 73.4,97.9 77.9,99 78.5,100.7 77.2,101.8 76.3,103.6 74.7,104.9 74.6,106.8 76.4,106.8 77.1,108 79.9,107.3 80.5,109.6 81.8,110.9 83.7,111 85.2,109.2 86.5,109.6 87.1,108.4 88.3,108 88,106.7 88.9,106 91.8,107.9 91.4,112.1 88.3,110.7 87.3,111.4 88,112.5 87.6,114.2 90.2,116.7 89.2,117.9 87,117 86.8,119 85.9,120.8 85.4,122 87.8,123.2 87.6,125.2 87.1,127.4 85.1,129 83,129.3 82,131.3 80.9,132.2 79.6,132 78.6,132.9 77.2,131.6 76,131.9 75.6,135.3 74.8,135.4 74.5,136.6 73,136.9 73.7,139.3 71,141.4 69.1,143.8 67.4,144.1 65.5,143.6 65.2,142.3 63.4,141.2 63.3,139.1 62.4,138.3 61.2,139.4 60.4,139 60.9,138.2 60.1,137.4 55.2,137.8 52.9,136.4 52.3,134.7 51.6,135.4 49.4,135.2 48.1,134.7 46.1,135.3 43.3,134.5">
+                                </polygon>
+                            </a>
+                        </g>
+
+                        <a onclick="constituency_dialog('roscommon-galway')" title="Roscommon Galway"
+                            class="constituencylink" tabindex="-1">
+                            <polygon id="Roscommon-Galway" class="base-color"
+                                points="93.9,111.9 96.2,114.7 97.4,113.8 101.7,114.1 101.3,112.3 98.6,111.3 99.5,108.6 102.5,108.5 103.6,105.8 105.7,105.6 106.4,103.3 108.1,103.1 109.4,100.5 112.8,101.7 112.6,104.9 111.3,106.5 112.2,109.9 110.6,111.9 112.6,115 114.1,113.1 115.7,114.8 115.9,117.9 117.8,119 118.2,121 118.6,123.1 119.9,123.7 118.1,126.9 117,127.2 115.5,129.4 115.6,130.6 114,131.8 113.5,135.6 115.8,139.6 116.7,144.5 116.2,148 117.8,149.3 118.2,152.1 117.4,152.2 117.2,153.6 114.2,154.6 112.7,157.9 110.6,160.7 108.1,158.9 105.3,159.7 106.8,157.1 105.6,156.8 103.3,157.4 102.8,155.7 101.2,154.4 102.4,153.6 101.1,152.8 99.5,153.2 100.5,151 99.9,150.5 99.9,149.5 101,149.4 102.2,147.8 101.4,146.8 100.6,147.2 98.4,143.3 99.7,143.3 99.5,140.5 98.5,138.2 97.2,139.1 96.4,138.6 97.1,137.7 95.5,136.1 96.2,135.5 95.3,134.8 94.3,134.9 93.9,133.9 91.5,131.6 83.2,131.9 82,131.3 83,129.3 85.1,129 87.1,127.4 87.6,125.2 87.8,123.2 85.4,122 86.8,119 87,117 89.2,117.9 90.2,116.7 87.6,114.2 88,112.5 87.3,111.4 88.3,110.7 91.4,112.1">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('sligo-leitrim')" title="Sligo Leitrim" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Sligo-Leitrim" class="base-color"
+                                points="71.4,93.5 73.4,88.5 78.1,88.9 82.2,91.4 84.1,89.7 86.9,90.8 88.7,90.2 90.5,93.2 91.9,92.9 90.7,89.4 94.7,90.2 95.1,88.5 91.9,88 92.3,85.9 89.3,86.3 88,84.3 92.8,81.4 94.8,81.6 96.4,78.7 96.8,76.7 97.7,77.7 102.4,76.7 105,74.3 104,72.9 106.7,71.7 106.1,69.9 108.6,68.1 110,68.1 113.5,68.5 115.8,67.8 116.1,68.8 114.5,71 114.8,72.7 112.7,76.1 108.6,78.3 111.4,82.9 114.7,85.2 116.8,88.6 114.9,92 113.4,91.4 112.6,92.7 113.7,94.8 112.7,96.2 114.8,96.6 117.4,97.3 120.7,101.2 121.8,102.4 123.1,101.1 126.6,103.1 130.3,107.2 131.2,108.8 131.4,111.6 130.5,112.9 128.7,112.9 124.1,117.9 123.5,121 121.5,121.4 120.6,120.2 119.9,121.4 118.2,121 117.8,119 115.9,117.9 115.7,114.8 114.1,113.1 112.6,115 110.6,111.9 112.2,109.9 111.3,106.5 112.6,104.9 112.8,101.7 109.4,100.5 108.1,103.1 106.4,103.3 105.7,105.6 103.6,105.8 102.5,108.5 99.5,108.6 98.6,111.3 101.3,112.3 101.7,114.1 97.4,113.8 96.2,114.7 93.9,111.9 91.4,112.1 91.8,107.9 88.9,106 88,106.7 88.3,108 87.1,108.4 86.5,109.6 85.2,109.2 83.7,111 81.8,110.9 80.5,109.6 79.9,107.3 77.1,108 76.4,106.8 74.6,106.8 74.7,104.9 76.3,103.6 77.2,101.8 78.5,100.7 77.9,99 73.4,97.9 73.1,99 71.2,98.4 69.9,97.6 69.7,96.1 70.6,94.2 71.4,95.5 72.8,95.4">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('cavan-monaghan')" title="Cavan Monaghan"
+                            class="constituencylink" tabindex="-1">
+                            <polygon id="Cavan-Monaghan" class="base-color"
+                                points="120.2,89 121,94.3 123,95 127.4,95 132.4,100 135.6,100.6 138,98 142.4,101.1 141.2,98.2 143.1,97 143.6,99.5 144.8,97.1 145.2,94.3 148.4,93.5 148.2,89.8 146,88.9 147.6,85.7 149.5,85 152.8,80.2 158.2,83.4 160.4,88.6 159.3,89.7 161,90.8 162.4,94.3 164.3,95.1 165.3,96.2 166.4,94.9 169.5,97 168.5,100.9 168,103.8 169.7,106 171.5,105.3 172.9,108.3 171.6,110.6 169.5,109.5 168,111.3 169.5,112.9 167,114.9 165.2,114.2 163.4,114.6 163.4,116.2 161,115.8 160.8,116.8 158,115.8 157.5,117.1 156,118 158.5,121.6 157.4,123.3 156.2,122.8 154.8,124.4 150.7,123.8 150.4,122.4 148.9,121.9 146.7,123 146.1,124.1 144.1,122.7 142.7,121.4 141,122.4 138.9,123.7 136.3,121.8 136,119.4 133.8,118.2 131.7,118.8 131.9,116.9 133,116 130.5,112.9 131.4,111.6 131.2,108.8 130.3,107.2 126.6,103.1 123.1,101.1 121.8,102.4 117.4,97.3 112.7,96.2 113.7,94.8 112.6,92.7 113.4,91.4 114.9,92 116.8,88.6">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('louth')" title="Louth" class="constituencylink" tabindex="-1">
+                            <polygon id="Louth" class="base-color"
+                                points="190.7,107.9 189.4,105.6 187,104.8 184.5,102.3 183.2,100.4 179.8,100.4 179.8,103.2 179.1,104.1 176.9,104.3 175.5,103 174.5,104.4 171.5,105.3 172.9,108.3 171.6,110.6 169.5,109.5 168,111.3 169.5,112.9 167,114.9 170.5,117 171.8,121.3 173.7,123.6 176.1,123.6 177.4,124.8 176.1,125.9 176.4,127.4 178.1,127.2 179.5,130 181.5,129.9 183.9,128.1 185.7,128.5 184.9,125.6 185.4,123.2 185.7,122.4 186.5,121.8 184.9,120.9 185,118.5 185.5,117.3 182.7,116.2 182,116.6 180,114.7 179.8,111.5 180.6,110.1 180.4,108.8 181.3,108.5 181.8,108.2 180,107.3 182.9,107.5 184.7,108.8 187.3,109.6 189.1,109.4">
+                            </polygon>
+                        </a>
+
+                        <a onclick="constituency_dialog('donegal')" title="Donegal" class="constituencylink"
+                            tabindex="-1">
+                            <polygon id="Donegal" class="base-color"
+                                points="102.9,67.8 104.2,65.8 103.3,65.3 99.7,68.7 97.3,70.7 97.2,68.9 99.9,66.7 97.7,66.4 97,67.6 95.7,67.5 95.8,66.1 92,67.9 90.2,66.6 88.4,66.9 88,65.6 83.8,64 83.7,60.9 85.5,60.6 86,58.5 87.5,58.2 89.6,56.5 92.5,56.3 94.1,56.8 93.7,55.3 96.4,55.2 92.7,52.6 95,52.2 95.9,51.3 97.6,51.9 99.4,51.3 100.2,49.2 97.5,47.5 97.8,43.9 96.7,42.6 96.2,43.5 95.4,43 94.1,43.2 92.5,42.5 94.1,39.4 95.9,40.9 95.8,41.9 97,41.4 97.7,40.3 98.9,40.4 97.7,37.4 100.4,38.4 101.5,38.4 103.6,30.9 104.4,30.4 107.1,31.1 108.2,32 109.2,30.2 113.9,29.4 114.5,28.1 114.3,26.6 115.7,25.9 117.2,26.9 116.8,28.7 117.6,29.2 118.6,28.3 119.1,29.4 120.6,30.5 121.5,29.7 121.6,28.4 119.8,27.6 120.4,25.5 121.8,25.7 122.6,23.9 123.3,23.9 123.2,26.1 124.2,25.4 124.4,23.9 126.2,24.4 126.7,23.2 129,22.3 130.3,26.1 129.4,27.6 133.7,33.1 129.4,37.6 129.7,38.4 131.7,37.7 132.3,39.2 129.6,41.4 130.5,41.9 133.2,39.4 133.9,39.5 134.8,38.1 132.9,36.6 134.3,35.2 135.5,35.4 136,32.9 132.1,27.7 133.6,24.1 133.9,22.9 133,22.1 133.7,21.2 136.7,21.2 138.5,21.4 138.9,19.4 140.7,20.1 140.7,18.9 139.7,18.7 139.9,16.9 138.4,16.5 138.5,15.1 146.7,17.8 147.7,20.8 151,22.4 152,22.3 153.2,23.4 155.2,23.6 156.5,24.9 155.7,26.6 152.3,28.2 148.1,30.9 142.7,37.9 139.9,38.1 138.4,41.1 138.3,44.8 136.4,45.5 136.6,50 135.3,52.9 132.7,55 133.1,58.1 132.1,58.7 129.2,58.1 124.9,61.2 122.7,60.1 122.1,59 120.9,59 119.6,61 118.1,61.1 118.8,62.5 118.8,64.2 120.6,65 120.7,66.2 122.4,65.5 124.4,67 126.5,65.9 127.1,67.7 123.8,69.5 121.6,71.5 121.6,72.6 117.2,72.9 116,71.8 114.8,72.7 114.5,71 116.1,68.8 115.8,67.8 113.5,68.5 110,68.1 109.7,66.6 108.5,66 103.8,68.4">
+                            </polygon>
+                        </a>
+
+                        <g id="NI-Border">
+                            <g id="NI-Comp">
+                                <a title="Northern Ireland" class="constituencylink" tabindex="-1">
+                                    <polygon id="Island" class="NI-base-color"
+                                        points="182.7,19.3 181,20.6 181.9,20.9 184.9,20.8 184.7,22.9 185.5,22.9 185.7,19.7">
+                                    </polygon>
+                                    <polygon id="NI-Border" class="NI-base-color"
+                                        points="148.4,37.9 152.1,37.7 153.4,36.2 153.2,33.6 153.9,33.6 155,30.1 155.9,28.6 159.1,29.8 164.3,29.4 164.7,28.1 171.5,25.8 172.1,24.8 174,23.8 176.5,24.9 178,24.1 183.6,26.6 186.5,25.1 189.9,27 191.4,30 190.8,36.5 193.3,36.2 194.1,37.4 193.5,41.3 195.5,42.4 200.5,49.9 200.4,51.1 203.7,54.6 203.6,52.4 201.7,50.6 202.2,49.4 204.3,50.8 205.4,53.3 205.1,56.3 203.3,58.4 197.3,62.2 197,63.6 198.9,64.9 203.3,61.8 206.6,62.4 209.7,61.5 212,63.8 212.7,67.4 214.1,69.5 215,74 216,74.2 215.5,77.4 214.3,78.4 215.4,81 214.3,81.4 214.1,84.7 212.7,83.4 211.8,81.2 210.5,79.7 211.6,77.5 212.3,77.4 211.7,72.6 209.5,70.3 206.1,68.2 204.8,70.7 207,72.8 208.3,73.3 208.1,79.3 206.6,82.1 207.2,82.9 209.9,81.6 211.2,82.7 212.5,86.2 209.9,90.1 208.5,90.2 207.7,92.1 206.6,90.5 201.1,91.3 198.6,93.8 199.5,96.3 198.9,99.3 195.8,103.5 192.9,105.5 191.1,105.5 190.8,103.8 187.6,103.3 186.6,101.4 184.5,102.3 183.2,100.4 179.8,100.4 179.8,103.2 179.1,104.1 176.9,104.3 175.5,103 174.5,104.4 171.5,105.3 169.7,106 168,103.8 168.5,100.9 169.5,97 166.4,94.9 165.3,96.2 164.3,95.1 162.4,94.3 161,90.8 159.3,89.7 160.4,88.6 158.2,83.4 152.8,80.2 149.5,85 147.6,85.7 146,88.9 148.2,89.8 148.4,93.5 145.2,94.3 144.8,97.1 143.6,99.5 143.1,97 141.2,98.2 142.4,101.1 138,98 135.6,100.6 132.4,100 127.4,95 123,95 121,94.3 120.2,89 116.8,88.6 114.7,85.2 111.4,82.9 108.6,78.3 112.7,76.1 114.8,72.7 116,71.8 117.2,72.9 121.6,72.6 121.6,71.5 123.8,69.5 127.1,67.7 126.5,65.9 124.4,67 122.4,65.5 120.7,66.2 120.6,65 118.8,64.2 118.8,62.5 118.1,61.1 119.6,61 120.9,59 122.1,59 122.7,60.1 124.9,61.2 129.2,58.1 132.1,58.7 133.1,58.1 132.7,55 135.3,52.9 136.6,50 136.4,45.5 138.3,44.8 138.4,41.1 139.9,38.1 142.7,37.9 144.6,38 145.1,37.1 148,37.2">
+                                    </polygon>
+                                </a>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+
+        </div>
+
+        <script>
+            // Basic constituency dialog function
+            function constituency_dialog(constituency) {
+                const title = document.getElementById('title');
+                const info = document.getElementById('info');
+                const email = document.getElementById('email');
+
+                // Simple constituency data - you can expand this
+                const constituencyData = {
+                    'kerry': {
+                        title: 'Kerry',
+                        info: 'Kerry constituency information goes here.',
+                        email: 'kerry@contact.ie'
+                    },
+                    'cork-south-west': {
+                        title: 'Cork South West',
+                        info: 'Cork South West constituency information goes here.',
+                        email: 'corksw@contact.ie'
+                    },
+                    'cork-south-central': {
+                        title: 'Cork South Central',
+                        info: 'Cork South Central constituency information goes here.',
+                        email: 'corksc@contact.ie'
+                    }
+                    // Add more constituencies as needed
+                };
+
+                const data = constituencyData[constituency] || {
+                    title: constituency.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
+                    info: 'Information for this constituency is not yet available.',
+                    email: 'info@contact.ie'
+                };
+
+                title.textContent = data.title;
+                info.textContent = data.info;
+                email.textContent = data.email;
+            }
+        </script>
+        <!-- end of interactive map -->
+    </div>
+
+    <!-- Policy Section -->
+    <section class="section-contentpage section-about py-5 overflow-hidden">
+        <div class="container container-big">
+            <div class="row">
+                <div class="col-12 col-md-4 text-justify order-md-2">
+                    <h2 class="text-uppercase text-center text-md-right mt-0 mt-md-5 mb-4">Policy</h2>
+                    <p>Young Fine Gael (YFG) is the politically autonomous organisation that each year produces a
+                        bespoke Pre-Budget Document and presents this to the Minister for Finance / releveant
+                        spokesperson for the party.</p>
+                </div>
+                <div class="col-12 col-md-8">
+                    <div class="row">
+                        <div class="col-12 col-md-8">
+                            <div class="row">
+                                <img style="box-shadow: 0 5px 5px 0 rgba(0, 0, 0, .25), 0 0 0 0 rgba(0, 0, 0, .25);" src="images/pre-budget-cover-screenshot.png" />
+                                <P>Young Fine Gael's Pre Budget Submission - Budget 2026</P>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Policy Section -->
+
+    <!-- Latest News Section with Cards -->
+    <section class="section-latest-news py-5 bg-light">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h2 class="text-uppercase latest-news-title">Latest News</h2>
+                    <div class="fg-line"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- News Card 1 -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <a href="https://www.yfg.ie/press-statements/" class="news-card-link">
+                        <div class="news-card" data-aos="fade-up">
+                            <div class="news-card-image"
+                                style="background-image: url('https://www.yfg.ie/app/uploads/2023/08/2.jpg');"></div>
+                            <div class="news-card-content">
+                                <h3 class="news-card-title">Young Fine Gael calls for increased youth engagement in
+                                    policy development</h3>
+                                <p class="news-card-excerpt">YFG continues to champion the voice of young people across
+                                    Ireland in shaping future policies.</p>
+                                <div class="news-card-meta">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                                        class="news-card-icon">
+                                        <path
+                                            d="M256 512C114.6 512 0 397.4 0 256C0 114.6 114.6 0 256 0C397.4 0 512 114.6 512 256C512 397.4 397.4 512 256 512zM232 256C232 264 236 271.5 242.7 275.1L338.7 339.1C349.7 347.3 364.6 344.3 371.1 333.3C379.3 322.3 376.3 307.4 365.3 300L280 243.2V120C280 106.7 269.3 96 255.1 96C242.7 96 231.1 106.7 231.1 120L232 256z">
+                                        </path>
+                                    </svg>
+                                    <span class="news-card-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- News Card 2 -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <a href="https://www.yfg.ie/press-statements/" class="news-card-link">
+                        <div class="news-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="news-card-image"
+                                style="background-image: url('https://www.yfg.ie/app/uploads/2023/08/3.jpg');"></div>
+                            <div class="news-card-content">
+                                <h3 class="news-card-title">YFG Conference announces new initiatives for student
+                                    accommodation</h3>
+                                <p class="news-card-excerpt">Addressing the housing crisis remains a top priority for
+                                    Young Fine Gael members nationwide.</p>
+                                <div class="news-card-meta">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                                        class="news-card-icon">
+                                        <path
+                                            d="M256 512C114.6 512 0 397.4 0 256C0 114.6 114.6 0 256 0C397.4 0 512 114.6 512 256C512 397.4 397.4 512 256 512zM232 256C232 264 236 271.5 242.7 275.1L338.7 339.1C349.7 347.3 364.6 344.3 371.1 333.3C379.3 322.3 376.3 307.4 365.3 300L280 243.2V120C280 106.7 269.3 96 255.1 96C242.7 96 231.1 106.7 231.1 120L232 256z">
+                                        </path>
+                                    </svg>
+                                    <span class="news-card-time">4 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- News Card 3 -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <a href="https://www.yfg.ie/press-statements/" class="news-card-link">
+                        <div class="news-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="news-card-image"
+                                style="background-image: url('https://www.yfg.ie/app/uploads/2023/08/4.jpg');"></div>
+                            <div class="news-card-content">
+                                <h3 class="news-card-title">Mental health supports for young people must be expanded
+                                </h3>
+                                <p class="news-card-excerpt">YFG emphasizes the critical need for accessible mental
+                                    health services for Irish youth.</p>
+                                <div class="news-card-meta">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                                        class="news-card-icon">
+                                        <path
+                                            d="M256 512C114.6 512 0 397.4 0 256C0 114.6 114.6 0 256 0C397.4 0 512 114.6 512 256C512 397.4 397.4 512 256 512zM232 256C232 264 236 271.5 242.7 275.1L338.7 339.1C349.7 347.3 364.6 344.3 371.1 333.3C379.3 322.3 376.3 307.4 365.3 300L280 243.2V120C280 106.7 269.3 96 255.1 96C242.7 96 231.1 106.7 231.1 120L232 256z">
+                                        </path>
+                                    </svg>
+                                    <span class="news-card-time">1 week ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- News Card 4 -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <a href="https://www.yfg.ie/press-statements/" class="news-card-link">
+                        <div class="news-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="news-card-image"
+                                style="background-image: url('https://www.yfg.ie/app/uploads/2023/08/Untitled-design-9.png');">
+                            </div>
+                            <div class="news-card-content">
+                                <h3 class="news-card-title">YFG branches celebrate record membership growth across
+                                    Ireland</h3>
+                                <p class="news-card-excerpt">Young people are joining YFG in record numbers to make
+                                    their voices heard in Irish politics.</p>
+                                <div class="news-card-meta">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                                        class="news-card-icon">
+                                        <path
+                                            d="M256 512C114.6 512 0 397.4 0 256C0 114.6 114.6 0 256 0C397.4 0 512 114.6 512 256C512 397.4 397.4 512 256 512zM232 256C232 264 236 271.5 242.7 275.1L338.7 339.1C349.7 347.3 364.6 344.3 371.1 333.3C379.3 322.3 376.3 307.4 365.3 300L280 243.2V120C280 106.7 269.3 96 255.1 96C242.7 96 231.1 106.7 231.1 120L232 256z">
+                                        </path>
+                                    </svg>
+                                    <span class="news-card-time">1 week ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- View All News Button -->
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <a href="https://www.yfg.ie/press-statements/" class="btn btn-news-more">
+                        <span>View All News</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="btn-arrow-icon">
+                            <path
+                                d="M438.6 278.6l-160 160C272.4 444.9 264.2 448 256 448s-16.38-3.125-22.62-9.375c-12.5-12.5-12.5-32.75 0-45.25L338.8 288H32C14.33 288 .0016 273.7 .0016 256S14.33 224 32 224h306.8l-105.4-105.4c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0l160 160C451.1 245.9 451.1 266.1 438.6 278.6z">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="section-contentpage section-news py-5 bg-color-dark-grey color-white overflow-hidden">
+        <div class="container">
+            <h2 class="text-uppercase text-center mb-5">News</h2>
+            <div class="row">
+                <a href="https://www.yfg.ie/events/"
+                    class="col-12 col-md-4 mb-4 px-5 color-white text-center wow fadeInLeft" data-wow-delay="0.1s">
+                    <img class="img-fluid mb-5" src="https://www.yfg.ie/app/uploads/2020/09/news-events.png"
+                        style="max-width:180px;" />
+                    <h3>Events</h3>
+                    <p>Our YFG branches across the country hold regular events that mix lively socials with a political
+                        edge.</p>
+                </a>
+                <a href="https://www.yfg.ie/press-statements/"
+                    class="col-12 col-md-4 mb-4 px-5 color-white text-center wow fadeInLeft" data-wow-delay="0.2s">
+                    <img class="img-fluid mb-5" src="https://www.yfg.ie/app/uploads/2020/09/news-press.png"
+                        style="max-width:180px;" />
+                    <h3>Press Statements</h3>
+                    <p>Check out our recent press statements on our campaigns and organisational updates.</p>
+                </a>
+                <a href="https://www.yfg.ie/policy-documents/"
+                    class="col-12 col-md-4 mb-4 px-5 color-white text-center wow fadeInLeft" data-wow-delay="0.3s">
+                    <img class="img-fluid mb-5" src="https://www.yfg.ie/app/uploads/2020/09/news-policy.png"
+                        style="max-width:180px;" />
+                    <h3>Policy Documents</h3>
+                    <p>Browse our policy documents, they form the core of YFG campaigns to lobby on issues important to
+                        young people.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER - Exact replica from YFG.ie -->
+    <footer id="contact" class="section-contentpage section-contact py-5 bg-color-black color-white bg-img"
+        style="background-image:url();">
+        <div class="container py-5">
+            <h2 class="d-table text-uppercase w-md-50 mb-5">Contact us</h2>
+            <div class="row pt-3 mb-md-5 pb-md-5">
+                <div class="col-12 col-md-4 mb-4 wow fadeIn" data-wow-delay="0.1s">
+                    <h3>Mailing Address</h3>
+                    <p>National Headquarters<br />
+                        51 Upper Mount Street, Dublin 2<br />
+                        D02 W924<br />
+                        Ireland</p>
+                </div>
+                <div class="col-12 col-md-4 mb-4 wow fadeIn" data-wow-delay="0.2s">
+                    <h3>Phone Number</h3>
+                    <p>+353 (01) 619 8444</p>
+                </div>
+                <div class="col-12 col-md-4 mb-4 wow fadeIn" data-wow-delay="0.3s">
+                    <h3>Email Address</h3>
+                    <p><a class="color-white" href="/cdn-cgi/l/email-protection#dea7b8b99ea7b8b9f0b7bb"><span
+                                class="__cf_email__"
+                                data-cfemail="7b021d1c3b021d1c55121e">[email&#160;protected]</span></a></p>
+                </div>
+                <div class="col-12 col-md-4 mb-4 wow fadeIn" data-wow-delay="0.4s">
+                    <h3>Terms & Conditions</h3>
+                    <p><a href="https://www.yfg.ie/terms-conditions/">Terms and Conditions of Membership</a></p>
+                    <p><a href="https://www.yfg.ie/app/uploads/2023/03/FG_InclusionEqualityIntegrity_May-2020.pdf">Fine
+                            Gael Framework on Diversity, Inclusion and Equality</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS, Popper.js, and jQuery -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"
+        integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+        integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+        integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+        crossorigin="anonymous"></script>
+
+    <!-- Custom script.js -->
+    <script>
+        $(document).ready(function () {
+            console.log('Scripts loaded!');
+
+            // Mobile hamburger toggle
+            $('.navbar-toggler').on('click', function (e) {
+                e.preventDefault();
+                console.log('Hamburger clicked');
+                $('.navbar-collapse').toggleClass('show');
+                $(this).toggleClass('collapsed');
+
+                if ($('.navbar-collapse').hasClass('show')) {
+                    $('.navbar').addClass('h-100');
+                    $('.navbar').addClass('nav-transparent');
+                    $('body').addClass('overflow-hidden');
+                } else {
+                    $('.navbar').removeClass('h-100');
+                    $('.navbar').removeClass('nav-transparent');
+                    $('body').removeClass('overflow-hidden');
+                }
+            });
+
+            // Mobile click close menu
+            $(".nav-item:nth-child(4) .nav-link, .nav-item:nth-child(8) .nav-link").click(function () {
+                $('.navbar-collapse').removeClass('show');
+                $('.navbar-toggler').addClass('collapsed');
+                $('.navbar').removeClass('h-100');
+                $('.navbar').removeClass('nav-transparent');
+                $('body').removeClass('overflow-hidden');
+            });
+
+            // Dropdown toggle functionality
+            $('.dropdown-toggle').on('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                var $dropdown = $(this).parent('.dropdown');
+                var $menu = $(this).next('.dropdown-menu');
+
+                // Close other dropdowns
+                $('.dropdown-menu').not($menu).removeClass('show');
+                $('.dropdown').not($dropdown).removeClass('show');
+
+                // Toggle this dropdown
+                $menu.toggleClass('show');
+                $dropdown.toggleClass('show');
+
+                console.log('Dropdown toggled');
+            });
+
+            // Close dropdown when clicking outside
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.dropdown').length) {
+                    $('.dropdown-menu').removeClass('show');
+                    $('.dropdown').removeClass('show');
+                }
+            });
+
+            // Add animation to the main navigation
+            $('.dropdown').on('show.bs.dropdown', function () {
+                $(this).children('.dropdown-menu').addClass('animated');
+            });
+            $('.dropdown').on('hide.bs.dropdown', function () {
+                $(this).children('.dropdown-menu').removeClass('animated');
+            });
+
+            // Small main nav on scroll
+            var scroll = $(window).scrollTop();
+            if (scroll >= 80) {
+                $('.navbar').addClass('on-scroll');
+            } else if (scroll < 80) {
+                $('.navbar').removeClass('on-scroll');
+            }
+            $(window).scroll(function (event) {
+                var scroll = $(window).scrollTop();
+                if (scroll >= 80) {
+                    $('.navbar').addClass('on-scroll');
+                } else if (scroll < 80) {
+                    $('.navbar').removeClass('on-scroll');
+                }
+            });
+
+            // Smooth scroll to contact
+            $('a[href="#contact"]').on('click', function (e) {
+                e.preventDefault();
+                $('html, body').animate({
+                    scrollTop: $('#contact').offset().top - 80
+                }, 500);
+            });
+        });
+    </script>
+</body>
+
+</html>
