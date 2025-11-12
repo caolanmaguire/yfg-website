@@ -504,13 +504,14 @@
 
         .news-card {
             background: white;
-            border-radius: 12px;
+            /* border-radius: 12px; */
             overflow: hidden;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
             height: 100%;
             display: flex;
             flex-direction: column;
+            min-height: 550px;
         }
 
         .news-card:hover {
@@ -842,6 +843,19 @@
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
                             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             Policy
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="/events">Events</a>
+                            <a class="dropdown-item" href="/press-statements">Press Statements</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/policy-documents">Policy Documents</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Events
                         </a>
                         <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                             <a class="dropdown-item" href="/events">Events</a>
